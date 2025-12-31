@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 100, 10, 10;
+  --background-end-rgb: 60, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      rgb(var(--background-start-rgb)),
+      rgb(var(--background-end-rgb))
+    );
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  overflow-x: hidden;
+}
+
+/* 灯笼摇摆动画 */
+@keyframes swing {
+  0% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+.lantern-swing {
+  transform-origin: top center;
+  animation: swing 3s infinite ease-in-out;
+}
+
+/* 祥云漂浮动画 */
+@keyframes float-cloud {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+
+.cloud-float {
+  animation: float-cloud 10s infinite ease-in-out;
+}
+
+/* 金色渐变文字 */
+.text-gold-gradient {
+  background: linear-gradient(to bottom, #ffd700, #ffaa00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
